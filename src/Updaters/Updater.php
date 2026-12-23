@@ -88,12 +88,30 @@ abstract class Updater {
 	/**
 	 * Gets the current version information from the remote site.
 	 *
-	 * @return stdClass|false
+	 * @return \stdClass|false
 	 */
 	protected function get_version_from_remote() {
 		$api_handler = new API( $this->api_url );
+		$request     = $api_handler->make_request( $this->args );
+		if ( ! $request ) {
+			return false;
+		}
 
-		return $api_handler->make_request( $this->args );
+		// The store sends these as serialized arrays. Only plain arrays are read, never objects.
+		foreach ( array( 'sections', 'banners', 'icons' ) as $field ) {
+			if ( isset( $request->$field ) && is_string( $request->$field ) ) {
+				$value           = @unserialize( trim( $request->$field ), array( 'allowed_classes' => false ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- a broken string answers false.
+				$request->$field = is_array( $value ) ? $value : array();
+			}
+		}
+
+		if ( ! empty( $request->sections ) ) {
+			foreach ( $request->sections as $key => $section ) {
+				$request->$key = (array) $section;
+			}
+		}
+
+		return $request;
 	}
 
 	/**

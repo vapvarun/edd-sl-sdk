@@ -3,7 +3,7 @@
  * Plugin Name: EDD SL SDK
  * Plugin URI: https://easydigitaldownloads.com
  * Description: The Software Licensing SDK for plugins and themes using Software Licensing.
- * Version: 1.0.4.3
+ * Version: 1.0.4.5
  * Author: Easy Digital Downloads
  * Author URI: https://easydigitaldownloads.com
  * License: GPL-2.0+
@@ -53,7 +53,7 @@ if ( ! function_exists( 'edd_sl_sdk_register_1_0_4_3' ) && function_exists( 'add
 	 * Registers this version of the SDK.
 	 */
 	function edd_sl_sdk_register_1_0_4_3() {
-		$version  = '1.0.4.3';
+		$version  = '1.0.4.5';
 		$versions = EasyDigitalDownloads\Updater\Versions::instance();
 		$versions->register( $version, 'edd_sl_sdk_initialize_1_0_4_3' ); // WRCS: DEFINED_VERSION.
 	}
@@ -68,7 +68,7 @@ if ( ! function_exists( 'edd_sl_sdk_register_1_0_4_3' ) && function_exists( 'add
 		spl_autoload_register( 'edd_sl_sdk_autoload_1_0_4_3', true, true ); // WRCS: DEFINED_VERSION.
 
 		// Set up the SDK paths and version using the Path utility.
-		EasyDigitalDownloads\Updater\Utilities\Path::set( __FILE__, '1.0.4.3' );
+		EasyDigitalDownloads\Updater\Utilities\Path::set( __FILE__, '1.0.4.5' );
 		do_action( 'edd_sl_sdk_registry', EasyDigitalDownloads\Updater\Registry::instance() );
 	}
 
