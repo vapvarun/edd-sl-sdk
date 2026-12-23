@@ -101,7 +101,8 @@ abstract class Updater {
 		foreach ( array( 'sections', 'banners', 'icons' ) as $field ) {
 			if ( isset( $request->$field ) && is_string( $request->$field ) ) {
 				$value           = @unserialize( trim( $request->$field ), array( 'allowed_classes' => false ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- a broken string answers false.
-				$request->$field = is_array( $value ) ? $value : array();
+				// WordPress stores and reads these again later, so an object inside the array becomes plain data too.
+				$request->$field = is_array( $value ) ? (array) json_decode( (string) wp_json_encode( $value ), true ) : array();
 			}
 		}
 
